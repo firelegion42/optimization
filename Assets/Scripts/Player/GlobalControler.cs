@@ -17,9 +17,9 @@ public abstract class GlobalControler : MonoBehaviour
         {
             move = moveComponent;
         }
-        if (TryGetComponent<IAttack>(out var attackComponent))
-        {
-            attack = attackComponent;
-        }
+    //    if (TryGetComponent<IAttack>(out var attackComponent))
+    //    {
+    //        attack = attackComponent;
+    //    }
     }
 }

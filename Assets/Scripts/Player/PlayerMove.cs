@@ -3,7 +3,6 @@ using UnityEngine;
 public class PlayerMove : MonoBehaviour, IMoveable
 {
     [SerializeField] private float _movementSpeed;
-    [SerializeField] private Animator animator;
 
     private Vector2 _moveInput;
     private Rigidbody rb;
@@ -22,7 +21,6 @@ public class PlayerMove : MonoBehaviour, IMoveable
 
     private void Update()
     {
-        animator.SetBool("IsRunning", _moveInput.sqrMagnitude > 0.1f);
         rb.linearVelocity = new Vector3(_moveInput.x * _movementSpeed, rb.linearVelocity.y, _moveInput.y * _movementSpeed);
 
         Vector3 lookDirection = new Vector3(_moveInput.x, 0, _moveInput.y);
