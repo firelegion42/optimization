@@ -38,6 +38,11 @@ public class PatrolBehaviour : EnemyBehaviour
         agent.destination = bestTarget.position;
 
         float distance = Vector3.Distance(transform.position, bestTarget.position);
+        
+        if (distance < 1f)
+        {
+            Destroy(gameObject, 1);
+        }
 
 
     }
