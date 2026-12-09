@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: 5908538320145283651}
   - component: {fileID: 3213918102421399746}
   - component: {fileID: 6597883090356224613}
-  - component: {fileID: 7151252179894189008}
+  - component: {fileID: 7246830625745229298}
+  - component: {fileID: 8309790365363586331}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -52,7 +53,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7409002650217491118}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -128,7 +129,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BehaviourManager
   _behaviours:
   - {fileID: 0}
---- !u!114 &7151252179894189008
+  _thinkingTime: 0.5
+  _timer: 0
+--- !u!195 &7246830625745229298
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7409002650217491118}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1
+  m_BaseOffset: 0.5
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &8309790365363586331
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -137,19 +162,40 @@ MonoBehaviour:
   m_GameObject: {fileID: 7409002650217491118}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da04d0571f5d97041bab2065eeaee1b1, type: 3}
+  m_Script: {fileID: 11500000, guid: 0ad75741dbb67464aad481951c357a5f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RunningBehaviour
+  m_EditorClassIdentifier: Assembly-CSharp::PatrolBehaviour
   _utilityCurve:
     serializedVersion: 2
-    m_Curve: []
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  moveSpeed: 0
-  agent: {fileID: 0}
+  moveSpeed: 4
+  agent: {fileID: 7246830625745229298}
   _player: {fileID: 0}
-  _radius: 0
-  animator: {fileID: 0}
-  _points: []
-  _movementSpeed: 0
+  _radius: 1
+  targets:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  distanceToTarget: 1

@@ -1,27 +1,20 @@
 using UnityEngine;
 using UnityEngine.Assemblies;
 using static UnityEngine.GraphicsBuffer;
+using VContainer;
 
 public class PatrolBehaviour : EnemyBehaviour
 {
 
-    [SerializeField] protected GameObject[] targets;
-
     [SerializeField] private float distanceToTarget;
 
 
+    [Inject] private Spawner _spawner;
+    [Inject] private PatrolPoints _patrolPoints;
+
     public override float Evaluate()
     {
-        var distance = Vector3.Distance(transform.position, _player.position);
-        var utility = _utilityCurve.Evaluate(1 - distance / _radius);
-        if(utility > 0)
-        {
-            return Mathf.Clamp01(utility);
-        }
-        else
-        {
             return 1f;
-        }
         
     }
 
@@ -41,7 +34,7 @@ public class PatrolBehaviour : EnemyBehaviour
         
         if (distance < 1f)
         {
-            Destroy(gameObject, 1);
+            _spawner.ReleaseEnemy(GetComponent<BehaviourManager>());
         }
 
 
@@ -54,7 +47,7 @@ public class PatrolBehaviour : EnemyBehaviour
             Vector3 currentposition = agent.transform.position;
             float closestDistance = float.MaxValue;
 
-            foreach (GameObject obj in targets)
+            foreach (GameObject obj in _patrolPoints.Points)
             {
                 Vector3 differenceToTarget = obj.transform.position - currentposition;
                 float distance = differenceToTarget.sqrMagnitude;

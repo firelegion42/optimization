@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.EventSystems;
@@ -8,6 +10,10 @@ public class BehaviourManager : MonoBehaviour
     private EnemyBehaviour _activeBehaviour;
 
     [SerializeField] private List<EnemyBehaviour> _behaviours;
+
+    [SerializeField] private float _thinkingTime;
+
+    [SerializeField] private float _timer;
 
 
     private void Start()
@@ -19,10 +25,20 @@ public class BehaviourManager : MonoBehaviour
             behaviour.Init(this);
         }
         DecideAction();
+
+        _timer = Random.Range(0, _thinkingTime);
     }
 
     private void Update()
     {
+
+        _timer -= Time.deltaTime;
+        if (_timer > 0f)
+        {
+            return;
+        }
+
+        _timer = _thinkingTime;
         DecideAction();
     }
 

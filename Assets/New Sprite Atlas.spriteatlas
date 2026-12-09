@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: New Sprite Atlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 1
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 274908077, guid: 08896e5bf2971274c8a4d9e72289cf16, type: 3}
+    - {fileID: 1636812868, guid: fd2fcd6024e3dfa44a279cada2745f35, type: 3}
+    - {fileID: -2123648297, guid: e5fbbda5ff1861a46b5a9068b14dd919, type: 3}
+    - {fileID: 146638391, guid: c0548bc656d155d409eea960e219154b, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - fd2fcd6024e3dfa44a279cada2745f35: 1636812868
+    - e5fbbda5ff1861a46b5a9068b14dd919: -2123648297
+    - c0548bc656d155d409eea960e219154b: 146638391
+    - 08896e5bf2971274c8a4d9e72289cf16: 274908077
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 1636812868, guid: fd2fcd6024e3dfa44a279cada2745f35, type: 3}
+  - {fileID: -2123648297, guid: e5fbbda5ff1861a46b5a9068b14dd919, type: 3}
+  - {fileID: 146638391, guid: c0548bc656d155d409eea960e219154b, type: 3}
+  - {fileID: 274908077, guid: 08896e5bf2971274c8a4d9e72289cf16, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - Log_0
+  - Rune_0
+  - ShotgunAmmo_0
+  - Small Cube_0
+  m_RenderDataMap: {}
+  m_Tag: New Sprite Atlas
+  m_IsVariant: 0
+  m_Guid: 9dc8e0c4d428bc74c9efb9fa2d8e1ee2
